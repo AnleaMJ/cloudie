@@ -214,7 +214,10 @@ def test_vercel_import_does_not_load_the_space_or_torch() -> None:
     assert completed.returncode == 0, completed.stderr
 
 
-def test_app_is_importable_and_the_banner_is_on_the_page() -> None:
+def test_app_is_importable_and_the_banner_is_on_the_page(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("CLOUDIE_HF_MODEL_REPO", "null")
     pytest.importorskip("gradio")
     import space.app as space_app
     from cloudie.app import NO_TRAINED_MODEL_BANNER
